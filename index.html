@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#161a1b">
+<title>曲阜师范大学 · 全景校园</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/player.css">
+<script defer src="data/tour.js"></script>
+<script defer src="src/tiles.js"></script>
+<script defer src="src/player.js"></script>
+</head>
+<body>
+<main id="stage" aria-label="全景校园，拖动环视，滚轮或双指缩放，方向键转动视角">
+  <div id="panorama"></div>
+  <div id="marks"></div>
+  <div id="loading" role="status"><span></span></div>
+</main>
+<div id="ui">
+  <img id="compass" src="assets/icons/compass.png" alt="" draggable="false">
+  <div id="top">
+    <button id="fullscreen" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-6 6M10 19H5v-5M5 19l6-6"/></svg></button>
+    <button id="pause" aria-label="暂停自动旋转" title="暂停自动旋转"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path class="pause" d="M9.6 8.5v7m4.8-7v7"/><path class="play" d="M10 8l6 4-6 4Z" fill="currentColor"/></svg></button>
+  </div>
+  <nav id="menu" aria-label="场景分类">
+    <div id="stripRow" class="row">
+      <button id="before" aria-label="向前滚动场景"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <div id="strip" aria-label="场景缩略图"></div>
+      <button id="after" aria-label="向后滚动场景"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+    <div id="groups" class="row tabs" aria-label="校区"></div>
+    <div id="sections" class="row tabs" aria-label="场景类型"></div>
+  </nav>
+  <footer>
+    <button id="choose" aria-expanded="true" aria-controls="menu">
+      <i><img src="assets/icons/pano.png" alt="" draggable="false"></i><span>场景选择</span>
+    </button>
+    <button id="share"><i><img src="assets/icons/share.png" alt="" draggable="false"></i><span>分享</span></button>
+    <button id="like" aria-pressed="false" title="仅保存在本机"><i><img src="assets/icons/like.png" alt="" draggable="false"></i><span>点赞</span></button>
+  </footer>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="panel">
+  <button id="dismiss" aria-label="关闭">×</button>
+  <h1 id="panelName"></h1>
+  <img id="inscription" hidden src="assets/inscription.jpg" alt="孔子广场的校训石">
+  <p id="panelInfo"></p>
+  <article id="article" hidden></article>
+  <input id="panelValue" readonly aria-label="复制内容">
+  <button id="copy">复制</button>
+</dialog>
+<dialog id="cinema" aria-label="遇见曲园">
+  <button id="closeFilm" aria-label="关闭视频"><img src="assets/icons/close.png" alt=""></button>
+  <video id="movie" controls playsinline preload="none" poster="assets/media/cover.jpg"></video>
+</dialog>
+<noscript>请启用 JavaScript 查看全景。</noscript>
+</body>
+</html>
